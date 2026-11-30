@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Column, Row } from "./types";
+import { Link } from "react-router";
 
 type Props<T extends Row> = {
   rows: T[];
@@ -67,7 +68,13 @@ function StatsTable<T extends Row>({
         {sorted.map((row) => (
           <tr key={rowKey(row)}>
             {columns.map((c) => (
-              <td key={String(c.key)}>{formatValue(row[c.key], c.digits)}</td> // ③
+              <td key={String(c.key)}>
+                {c.link ? (
+                    <Link to={c.link(row)}>{formatValue(row[c.key], c.digits)}</Link>
+                ) : (
+                    formatValue(row[c.key], c.digits)
+                )}
+                </td>
             ))}
           </tr>
         ))}

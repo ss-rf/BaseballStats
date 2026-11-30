@@ -70,8 +70,28 @@ export type Pitcher = {
   bb9: number | null;
   k_bb: number | null;
   fip: number | null;
-  player_id: number;
+  player_id: string;
 };
+
+export type Fielder = {
+  year: number;
+  team_code: string;
+  team: string;
+  league: string;
+  name: string;
+  games: number;
+  po: number;
+  a: number;
+  e: number;
+  dp: number;
+  pb: number | null;
+  fpct: number;
+  throws: "右" | "左";
+  position: string;
+  cs_pct: number | null;
+  rf_g: number;
+  player_id: string;
+}
 
 // 表の 1 行に入っている値の種類
 export type Row = Record<string, string | number | null>;
@@ -82,4 +102,5 @@ export type Column<T> = {
   label: string; // 見出し
   digits?: number; // 小数の桁数（? は省略できるという意味）
   lowerIsBetter?: boolean; // ① 小さいほうが良い指標なら true
+  link?: (row: T) => string;      // ③ 行を受け取って、リンク先の URL を返す関数
 };
