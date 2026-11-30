@@ -42,8 +42,12 @@ def build(kind: str) -> list[dict]:
                 rows.append({**meta, **row})
     return rows
 
-if __name__ == "__main__":
+def build_all() -> None:
+    """打撃・投球・守備の CSV を作る"""
     for kind in PREFIX:
         rows = build(kind)
         save_csv(rows, f"data/raw/{kind}.csv")
         print(kind, len(rows))
+
+if __name__ == "__main__":
+    build_all()                                             # ③

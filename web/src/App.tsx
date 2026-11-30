@@ -9,6 +9,14 @@ function App() {
         <Route path="/" element={<RankingPage />} />
         <Route path="/players/:playerId" element={<PlayerPage />} />   {/* ② */}
       </Routes>
+      <footer>                                                         {/* ① */}
+        <p>
+          データ出典:{" "}
+          <a href="https://npb.jp/" target="_blank" rel="noopener noreferrer">   {/* ② */}
+            NPB（日本野球機構）
+          </a>
+        </p>
+      </footer>                                                        {/* ① */}
     </BrowserRouter>
   );
 }

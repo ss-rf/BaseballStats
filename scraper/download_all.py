@@ -17,6 +17,10 @@ def download_year(year: int) -> None:
             except Exception as e:                 # ⑤
                 print("NG", url, e)
 
-if __name__ == "__main__":
+def download_all() -> None:                                  # ①
+    """全年度の HTML を保存する"""
     for year in range(2005, 2027):
         download_year(year)
+
+if __name__ == "__main__":
+    download_all()                                           # ②

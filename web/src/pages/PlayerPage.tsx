@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";                                   // ① 2 つ
+import { useState, useEffect } from "react"; // ① 2 つ
 import { Link, useParams } from "react-router";
 import type { Batter, Pitcher, Fielder, Column } from "../types";
 import StatsTable from "../StatsTable";
+import TrendChart from "../TrendChart";
 
 const BATTING_COLUMNS: Column<Batter>[] = [
-  { key: "year", label: "年度" },                                     // ②
+  { key: "year", label: "年度" }, // ②
   { key: "team", label: "球団" },
   { key: "games", label: "試合" },
   { key: "pa", label: "打席" },
@@ -62,16 +63,18 @@ function PlayerPage() {
       .then((data: Fielder[]) => setFielders(data));
   }, []);
 
-  const batterRows = batters.filter((b) => b.player_id === playerId);                     // ④
+  const batterRows = batters.filter((b) => b.player_id === playerId); // ④
   const pitcherRows = pitchers.filter((p) => p.player_id === playerId);
   const fielderRows = fielders.filter((f) => f.player_id === playerId);
 
   const name =
-    batterRows[0]?.name ?? pitcherRows[0]?.name ?? fielderRows[0]?.name;              // ⑤
+    batterRows[0]?.name ?? pitcherRows[0]?.name ?? fielderRows[0]?.name; // ⑤
 
   return (
     <main>
-      <p><Link to="/">← ランキングに戻る</Link></p>
+      <p>
+        <Link to="/">← ランキングに戻る</Link>
+      </p>
       <h1>{name ?? "読み込み中…"}</h1>
 
       {batterRows.length > 0 && (
@@ -83,6 +86,7 @@ function PlayerPage() {
             rowKey={(b) => `${b.year}-${b.team_code}`}
             defaultSortKey="year"
           />
+          <TrendChart rows={batterRows.filter((b) => b.pa >= 50)} columns={BATTING_COLUMNS.slice(2)} />
         </>
       )}
       {pitcherRows.length > 0 && (
@@ -94,6 +98,8 @@ function PlayerPage() {
             rowKey={(p) => `${p.year}-${p.team_code}`}
             defaultSortKey="year"
           />
+          <TrendChart rows={pitcherRows.filter((p) => p.ip >= 20)} columns={PITCHING_COLUMNS.slice(2)} />
+          {/* ⑤ */}
         </>
       )}
       {fielderRows.length > 0 && (
@@ -102,7 +108,7 @@ function PlayerPage() {
           <StatsTable
             rows={fielderRows}
             columns={FIELDING_COLUMNS}
-            rowKey={(f) => `${f.year}-${f.team_code}-${f.position}`}        // ⑥
+            rowKey={(f) => `${f.year}-${f.team_code}-${f.position}`} // ⑥
             defaultSortKey="year"
           />
         </>

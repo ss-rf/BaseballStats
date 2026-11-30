@@ -117,7 +117,7 @@ def save_json(df: pd.DataFrame, path: str) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     df.round(3).to_json(path, orient="records", force_ascii=False)    # ④
 
-if __name__ == "__main__":
+def transform_all() -> None:
     batting = add_batting_metrics(load("batting"))
     pitching = add_pitching_metrics(clean_pitching(load("pitching")))
     fielding = add_fielding_metrics(load("fielding"))
@@ -131,3 +131,6 @@ if __name__ == "__main__":
     players = make_players(ids)
     save_json(players, "data/json/players.json")
     print("players", len(players))
+
+if __name__ == "__main__":
+    transform_all()
