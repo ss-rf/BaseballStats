@@ -26,11 +26,60 @@ export type Batter = {
   avg: number;
   slg: number;
   obp: number;
-  bats: "右"|"左"|"両";            // ① "右" "左" "両" のどれか
-  babip: number | null;           // ② 0 で割る場合は null になる
+  bats: "右" | "左" | "両"; // ① "右" "左" "両" のどれか
+  babip: number | null; // ② 0 で割る場合は null になる
   iso: number | null;
   k_pct: number | null;
   bb_pct: number | null;
   bb_k: number | null;
   player_id: string;
+};
+
+export type Pitcher = {
+  year: number;
+  team_code: string;
+  team: string;
+  league: string;
+  name: string;
+  games: number;
+  wins: number;
+  losses: number;
+  saves: number;
+  holds: number;
+  hp: number;
+  cg: number;
+  sho: number;
+  no_bb: number;
+  win_pct: number;
+  bf: number;
+  ip: number;
+  hits: number;
+  hr: number;
+  bb: number;
+  ibb: number;
+  hbp: number;
+  so: number;
+  wp: number;
+  balk: number;
+  runs_allowed: number;
+  er: number;
+  era: number | null;
+  throws: "右" | "左";
+  whip: number | null;
+  k9: number | null;
+  bb9: number | null;
+  k_bb: number | null;
+  fip: number | null;
+  player_id: number;
+};
+
+// 表の 1 行に入っている値の種類
+export type Row = Record<string, string | number | null>;
+
+// 表の列の定義
+export type Column<T> = {
+  key: keyof T; // ① T の列名のどれか
+  label: string; // 見出し
+  digits?: number; // 小数の桁数（? は省略できるという意味）
+  lowerIsBetter?: boolean; // ① 小さいほうが良い指標なら true
 };
