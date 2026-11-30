@@ -104,3 +104,10 @@ export type Column<T> = {
   lowerIsBetter?: boolean; // ① 小さいほうが良い指標なら true
   link?: (row: T) => string;      // ③ 行を受け取って、リンク先の URL を返す関数
 };
+
+export type Player = {
+  player_id: string;
+  name: string;
+  first_year: number;
+  last_year: number;
+};

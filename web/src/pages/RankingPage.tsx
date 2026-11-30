@@ -1,5 +1,6 @@
 import type { Batter, Pitcher, Column, Fielder } from "../types";
 import StatsTable from "../StatsTable";
+import PlayerSearch from "./PlayerSearch";
 import { useEffect, useState } from "react";
 
 // 2026, 2025, ..., 2005 の配列を作る
@@ -117,6 +118,7 @@ function RankingPage() {
   return (
     <main>
       <h1>プロ野球成績</h1>
+      <PlayerSearch />
 
       <select value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
         <option value="batting">打撃</option>
