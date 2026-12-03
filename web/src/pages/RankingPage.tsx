@@ -157,6 +157,9 @@ function RankingPage() {
     <main>
       <h1>プロ野球成績</h1>
       <PlayerSearch />
+      <p>
+        <Link to="/teams">チーム分析 →</Link>
+      </p>
 
       <select value={kind} onChange={(e) => { setKind(e.target.value as Kind); setSelected([]); }}>
         <option value="batting">打撃</option>

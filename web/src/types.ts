@@ -122,3 +122,29 @@ export type RadarRow = {
   league: string;
   [key: string]: string | number; // avg_pctl などの指標の列
 };
+
+export type Team = {
+  year: number;
+  league: string;
+  rank: number;
+  team_code: string;
+  team: string;
+  games: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  win_pct: number;
+  runs: number;
+  runs_allowed: number;
+  run_diff: number;
+  pyth_pct: number;
+  pyth_wins: number;
+  luck: number;
+  franchise: string;
+};
+
+// 1 行 = 1 年度。球団の通しコード（"t" など）ごとに順位が入る
+export type TeamRank = {
+  year: number;
+  [franchise: string]: number;
+};

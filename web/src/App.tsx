@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import RankingPage from "./pages/RankingPage";
 import PlayerPage from "./pages/PlayerPage";
 import ComparePage from "./pages/ComparePage";
+import TeamsPage from "./pages/TeamsPage";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
         <Route path="/" element={<RankingPage />} />
         <Route path="/players/:playerId" element={<PlayerPage />} />   {/* ② */}
         <Route path="/compare" element={<ComparePage />} />
+        <Route path="/teams" element={<TeamsPage />} />
       </Routes>
       <footer>                                                         {/* ① */}
         <p>
