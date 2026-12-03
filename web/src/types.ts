@@ -112,3 +112,13 @@ export type Player = {
   first_year: number;
   last_year: number;
 };
+
+// レーダーチャート用の 1 行（radar_batting.json / radar_pitching.json）
+export type RadarRow = {
+  player_id: string;
+  name: string;
+  year: number;
+  team: string;
+  league: string;
+  [key: string]: string | number; // avg_pctl などの指標の列
+};

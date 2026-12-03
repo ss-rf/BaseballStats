@@ -3,8 +3,8 @@ import pandas as pd
 from transform import save_json
 
 # レーダーチャートに使う指標（True = 小さいほど良い）
-BATTING_RADAR = {"avg": False, "obp": False, "iso": False,
-                 "bb_pct": False, "k_pct": True, "sb": False}       # ①
+BATTING_RADAR = {"avg": False, "iso": False, "bb_pct": False,
+                 "k_pct": True, "sb": False, "woba": False}           # ①
 PITCHING_RADAR = {"era": True, "fip": True, "whip": True,
                   "k9": False, "bb9": True, "ip": False}             # ②
 
@@ -33,16 +33,19 @@ def qualified_pitchers(df: pd.DataFrame) -> pd.DataFrame:
 
 def add_percentiles(df: pd.DataFrame, metrics: dict[str, bool]) -> pd.DataFrame:
     """年度・リーグの中での順位を 0〜100 にした列（〇〇_pctl）を足す"""
-    groups = df.groupby(["year", "league"])                         # ③
-    for col, lower_is_better in metrics.items():                     # ④
+    groups = df.groupby(["year", "league"])
+    for col, lower_is_better in metrics.items():
         df[f"{col}_pctl"] = groups[col].rank(pct=True, ascending=not lower_is_better) * 100
+        df[f"{col}_rank"] = groups[col].rank(method="min", ascending=lower_is_better)       # ②
+    df["n"] = groups["player_id"].transform("size")                              # ③
     return df
 
 def make_radar(df: pd.DataFrame, metrics: dict[str, bool]) -> pd.DataFrame:
     """パーセンタイルを足して、必要な列だけにする"""
     df = add_percentiles(df, metrics)
     pctl_cols = [f"{col}_pctl" for col in metrics]
-    return df[KEEP + list(metrics) + pctl_cols]                          # ⑤
+    rank_cols = [f"{col}_rank" for col in metrics]                                # ④
+    return df[KEEP + ["n"] + list(metrics) + pctl_cols + rank_cols]
 
 def radar_all() -> None:
     """規定到達者のパーセンタイルを計算して JSON を出力する"""

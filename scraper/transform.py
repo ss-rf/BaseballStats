@@ -78,6 +78,13 @@ def add_batting_metrics(df: pd.DataFrame) -> pd.DataFrame:
     df["k_pct"] = safe_div(df["so"], df["pa"])
     df["bb_pct"] = safe_div(df["bb"], df["pa"])                              # ②
     df["bb_k"] = safe_div(df["bb"], df["so"])                                # ③
+    # wOBA（一般的な重みを使った近似値）
+    singles = df["hits"] - df["doubles"] - df["triples"] - df["hr"]          # ①
+    ubb = df["bb"] - df["ibb"]                                           # ②
+    woba_num = (0.69 * ubb + 0.72 * df["hbp"] + 0.89 * singles
+                + 1.27 * df["doubles"] + 1.62 * df["triples"] + 2.10 * df["hr"])
+    woba_den = df["ab"] + df["bb"] - df["ibb"] + df["sf"] + df["hbp"]    # ③
+    df["woba"] = safe_div(woba_num, woba_den)                                 # ④
     return df
 
 def add_pitching_metrics(df: pd.DataFrame) -> pd.DataFrame:
