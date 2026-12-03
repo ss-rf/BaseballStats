@@ -20,21 +20,27 @@ function StatsTable<T extends Row>({
   const first = columns.find((c) => c.key === defaultSortKey); // 最初に並べる列の定義
   const [desc, setDesc] = useState(!first?.lowerIsBetter); // ②
 
-  function formatValue(value: unknown, digits?: number): string {
+  function formatValue(
+    value: unknown,
+    digits?: number,
+    percent?: boolean,
+  ): string {
     if (value === null) return "-";
+    if (typeof value === "number" && percent)
+      return (value * 100).toFixed(digits ?? 1) + "%"; // ② ③
     if (typeof value === "number" && digits !== undefined)
       return value.toFixed(digits);
     return String(value);
   }
 
   function handleSort(c: Column<T>) {
-  if (c.key === sortKey) {
-    setDesc(!desc);
-  } else {
-    setSortKey(c.key);
-    setDesc(!c.lowerIsBetter);                                              // ③
+    if (c.key === sortKey) {
+      setDesc(!desc);
+    } else {
+      setSortKey(c.key);
+      setDesc(!c.lowerIsBetter); // ③
+    }
   }
-}
 
   const sorted = [...rows].sort((a, b) => {
     // ③
@@ -53,33 +59,40 @@ function StatsTable<T extends Row>({
   }
 
   return (
-    <table>
-      <thead>
-        <tr>
-          {columns.map((c) => (
-            <th key={String(c.key)} onClick={() => handleSort(c)}>
-              {c.label}
-              {mark(c.key)}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {sorted.map((row) => (
-          <tr key={rowKey(row)}>
+    <div className="table-wrap">
+      <table>
+        <thead>
+          <tr>
             {columns.map((c) => (
-              <td key={String(c.key)}>
-                {c.link ? (
-                    <Link to={c.link(row)}>{formatValue(row[c.key], c.digits)}</Link>
-                ) : (
-                    formatValue(row[c.key], c.digits)
-                )}
-                </td>
+              <th key={String(c.key)} onClick={() => handleSort(c)}>
+                {c.label}
+                {mark(c.key)}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {sorted.map((row) => (
+            <tr key={rowKey(row)}>
+              {columns.map((c) => (
+                <td
+                  key={String(c.key)}
+                  className={typeof row[c.key] === "string" ? undefined : "num"}
+                >
+                  {c.link ? (
+                    <Link to={c.link(row)}>
+                      {formatValue(row[c.key], c.digits, c.percent)}
+                    </Link>
+                  ) : (
+                    formatValue(row[c.key], c.digits, c.percent)
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

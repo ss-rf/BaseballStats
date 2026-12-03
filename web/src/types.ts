@@ -103,6 +103,7 @@ export type Column<T> = {
   digits?: number; // 小数の桁数（? は省略できるという意味）
   lowerIsBetter?: boolean; // ① 小さいほうが良い指標なら true
   link?: (row: T) => string;      // ③ 行を受け取って、リンク先の URL を返す関数
+  percent?: boolean;                   // ① true なら % で表示する
 };
 
 export type Player = {

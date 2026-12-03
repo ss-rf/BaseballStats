@@ -16,6 +16,10 @@ const BATTING_COLUMNS: Column<Batter>[] = [
   { key: "avg", label: "打率", digits: 3 },
   { key: "obp", label: "出塁率", digits: 3 },
   { key: "slg", label: "長打率", digits: 3 },
+  { key: "iso", label: "ISO", digits: 3 },
+  { key: "babip", label: "BABIP", digits: 3 },
+  { key: "k_pct", label: "K%", digits: 1, percent: true, lowerIsBetter: true },
+  { key: "bb_pct", label: "BB%", digits: 1, percent: true },
 ];
 
 const PITCHING_COLUMNS: Column<Pitcher>[] = [
@@ -30,6 +34,9 @@ const PITCHING_COLUMNS: Column<Pitcher>[] = [
   { key: "so", label: "奪三振" },
   { key: "era", label: "防御率", digits: 2, lowerIsBetter: true },
   { key: "whip", label: "WHIP", digits: 2, lowerIsBetter: true },
+  { key: "k9", label: "K/9", digits: 2 },
+  { key: "bb9", label: "BB/9", digits: 2, lowerIsBetter: true },
+  { key: "fip", label: "FIP", digits: 2, lowerIsBetter: true },
 ];
 
 const FIELDING_COLUMNS: Column<Fielder>[] = [
@@ -41,6 +48,7 @@ const FIELDING_COLUMNS: Column<Fielder>[] = [
   { key: "a", label: "補殺" },
   { key: "e", label: "失策", lowerIsBetter: true },
   { key: "fpct", label: "守備率", digits: 3 },
+  { key: "rf_g", label: "RF/G", digits: 2 },
 ];
 
 function PlayerPage() {
@@ -86,7 +94,10 @@ function PlayerPage() {
             rowKey={(b) => `${b.year}-${b.team_code}`}
             defaultSortKey="year"
           />
-          <TrendChart rows={batterRows.filter((b) => b.pa >= 50)} columns={BATTING_COLUMNS.slice(2)} />
+          <TrendChart
+            rows={batterRows.filter((b) => b.pa >= 50)}
+            columns={BATTING_COLUMNS.slice(2)}
+          />
         </>
       )}
       {pitcherRows.length > 0 && (
@@ -98,7 +109,10 @@ function PlayerPage() {
             rowKey={(p) => `${p.year}-${p.team_code}`}
             defaultSortKey="year"
           />
-          <TrendChart rows={pitcherRows.filter((p) => p.ip >= 20)} columns={PITCHING_COLUMNS.slice(2)} />
+          <TrendChart
+            rows={pitcherRows.filter((p) => p.ip >= 20)}
+            columns={PITCHING_COLUMNS.slice(2)}
+          />
           {/* ⑤ */}
         </>
       )}
