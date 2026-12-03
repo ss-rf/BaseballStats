@@ -7,6 +7,8 @@ type Props<T extends Row> = {
   columns: Column<T>[];
   rowKey: (row: T) => string; // 行ごとの key を作る関数
   defaultSortKey: keyof T;
+  isSelected?: (row: T) => boolean; // 比較用に選ばれているか
+  onToggle?: (row: T) => void;      // チェックボックスを押したとき
 };
 
 function StatsTable<T extends Row>({
@@ -14,6 +16,8 @@ function StatsTable<T extends Row>({
   columns,
   rowKey,
   defaultSortKey,
+  isSelected,
+  onToggle,
 }: Props<T>) {
   const [sortKey, setSortKey] = useState<keyof T>(defaultSortKey); // ②
 
@@ -63,6 +67,7 @@ function StatsTable<T extends Row>({
       <table>
         <thead>
           <tr>
+            {onToggle && <th>比較</th>}
             {columns.map((c) => (
               <th key={String(c.key)} onClick={() => handleSort(c)}>
                 {c.label}
@@ -74,6 +79,15 @@ function StatsTable<T extends Row>({
         <tbody>
           {sorted.map((row) => (
             <tr key={rowKey(row)}>
+              {onToggle && (
+                <td>
+                  <input
+                    type="checkbox"
+                    checked={isSelected?.(row) ?? false}
+                    onChange={() => onToggle(row)}
+                  />
+                </td>
+              )}
               {columns.map((c) => (
                 <td
                   key={String(c.key)}

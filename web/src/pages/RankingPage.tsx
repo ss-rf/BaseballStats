@@ -2,6 +2,7 @@ import type { Batter, Pitcher, Column, Fielder } from "../types";
 import StatsTable from "../StatsTable";
 import PlayerSearch from "./PlayerSearch";
 import { useEffect, useState } from "react";
+import {Link} from "react-router";
 
 // 2026, 2025, ..., 2005 の配列を作る
 const YEARS = Array.from({ length: 2026 - 2005 + 1 }, (_, i) => 2026 - i);
@@ -101,6 +102,19 @@ function RankingPage() {
   const [position, setPosition] = useState(POSITIONS[4]); // 最初は遊撃手
   const minGames = teamGames(year) * (position === "捕手" ? 1 / 2 : 2 / 3); // ④
 
+  const [selected, setSelected] = useState<string[]>([]); // 比較する選手の ID
+  const canCompare = qualified && kind !== "fielding";
+
+  function toggle(id: string){
+    if(selected.includes(id)){
+      setSelected(selected.filter((s) => s !== id));
+    } else if(selected.length < 3){
+      setSelected([...selected, id])
+    }
+  }
+
+  const compareUrl = `/compare?kind=${kind}&year=${year}&ids=${encodeURIComponent(selected.join(","))}`;
+
   useEffect(() => {
     fetch("/data/batting.json")
       .then((res) => res.json())
@@ -144,13 +158,13 @@ function RankingPage() {
       <h1>プロ野球成績</h1>
       <PlayerSearch />
 
-      <select value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
+      <select value={kind} onChange={(e) => { setKind(e.target.value as Kind); setSelected([]); }}>
         <option value="batting">打撃</option>
         <option value="pitching">投球</option>
         <option value="fielding">守備</option>
       </select>
 
-      <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
+      <select value={year} onChange={(e) => { setYear(Number(e.target.value)); setSelected([]); }}>
         {YEARS.map((y) => (
           <option key={y} value={y}>
             {y}年
@@ -158,7 +172,7 @@ function RankingPage() {
         ))}
       </select>
 
-      <select value={league} onChange={(e) => setLeague(e.target.value)}>
+      <select value={league} onChange={(e) => { setLeague(e.target.value); setSelected([]); }}>
         {" "}
         {/* ② */}
         {LEAGUES.map((l) => (
@@ -189,12 +203,21 @@ function RankingPage() {
 
       <p>{count} 人</p>
 
+      {canCompare && (
+        <p>
+          比較:{selected.length} / 3人を選択中{" "}
+          {selected.length >= 2 && <Link to={compareUrl}>比較する</Link>}
+        </p>
+      )}
+
       {kind === "batting" && (
         <StatsTable
           key="batting"
           rows={batterRows}
           columns={BATTING_COLUMNS}
           rowKey={(b) => `${b.player_id}-${b.team_code}`}
+          isSelected={(b) => selected.includes(b.player_id)}
+          onToggle={canCompare ? (b) => toggle(b.player_id) : undefined}
           defaultSortKey="avg"
         />
       )}
@@ -204,6 +227,8 @@ function RankingPage() {
           rows={pitcherRows}
           columns={PITCHING_COLUMNS}
           rowKey={(p) => `${p.player_id}-${p.team_code}`}
+          isSelected={(p) => selected.includes(p.player_id)}
+          onToggle={canCompare ? (p) => toggle(p.player_id) : undefined}
           defaultSortKey="era"
         />
       )}

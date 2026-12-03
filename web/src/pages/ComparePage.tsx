@@ -94,7 +94,7 @@ function ComparePage() {
         選手比較（{year}年・{kind === "pitching" ? "投球" : "打撃"}）
       </h1>
       <p>
-        外側ほど良い（同じ年度・リーグの規定到達者の中での位置。100 が最高）
+        外側ほど良い（同じ年度・リーグの規定到達者の中での位置。）
       </p>
 
       <RadarChart width={600} height={450} data={data}>
