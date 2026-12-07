@@ -1,19 +1,19 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+このテンプレートは、Vite で React を動かすための最小限の設定です。HMR（保存するとすぐ画面に反映される仕組み）と、いくつかの ESLint のルールが入っています。
 
-Currently, two official plugins are available:
+現在、公式のプラグインが 2 つあります。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) は [Oxc](https://oxc.rs) を使います
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) は [SWC](https://swc.rs/) を使います
 
 ## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React Compiler は、開発時とビルド時の速さに影響するため、このテンプレートでは有効にしていません。追加する場合は[こちらのドキュメント](https://react.dev/learn/react-compiler/installation)を見てください。
 
-## Expanding the ESLint configuration
+## ESLint の設定を広げる
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+本番用のアプリを開発する場合は、型の情報を使う lint のルールを有効にするよう、設定を更新することをおすすめします。
 
 ```js
 export default defineConfig([
@@ -44,7 +44,7 @@ export default defineConfig([
 
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+React 専用の lint のルールを使いたい場合は、[eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) と [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) を入れることもできます。
 
 ```js
 // eslint.config.js
