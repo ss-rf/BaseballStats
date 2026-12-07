@@ -91,7 +91,7 @@ export type Fielder = {
   cs_pct: number | null;
   rf_g: number;
   player_id: string;
-}
+};
 
 // 表の 1 行に入っている値の種類
 export type Row = Record<string, string | number | null>;
@@ -102,8 +102,8 @@ export type Column<T> = {
   label: string; // 見出し
   digits?: number; // 小数の桁数（? は省略できるという意味）
   lowerIsBetter?: boolean; // ① 小さいほうが良い指標なら true
-  link?: (row: T) => string;      // ③ 行を受け取って、リンク先の URL を返す関数
-  percent?: boolean;                   // ① true なら % で表示する
+  link?: (row: T) => string; // ③ 行を受け取って、リンク先の URL を返す関数
+  percent?: boolean; // ① true なら % で表示する
 };
 
 export type Player = {
@@ -147,4 +147,24 @@ export type Team = {
 export type TeamRank = {
   year: number;
   [franchise: string]: number;
+};
+
+// 似ている選手の 1 組（similar_batting.json / similar_pitching.json）
+export type Similar = {
+  player_id: string;
+  year: number;
+  rank: number; // 1 が一番似ている
+  sim_player_id: string;
+  sim_name: string;
+  sim_year: number;
+  sim_team: string;
+  distance: number;
+};
+
+// 選手のタイプ（types_batting.json / types_pitching.json）
+export type PlayerType = {
+  player_id: string;
+  year: number;
+  role?: "先発" | "リリーフ"; // 投手だけにある列（"先発" か "リリーフ"）                    // ①
+  type: string;
 };

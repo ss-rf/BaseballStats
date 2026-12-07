@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import type { Batter, Pitcher, Fielder, Column } from "../types";
 import StatsTable from "../StatsTable";
 import TrendChart from "../TrendChart";
+import SimilarPlayers from "../SimilarPlayers";
 
 const BATTING_COLUMNS: Column<Batter>[] = [
   { key: "year", label: "年度" }, // ②
@@ -98,6 +99,7 @@ function PlayerPage() {
             rows={batterRows.filter((b) => b.pa >= 50)}
             columns={BATTING_COLUMNS.slice(2)}
           />
+          <SimilarPlayers playerId={playerId ?? ""} kind="batting" />
         </>
       )}
       {pitcherRows.length > 0 && (
@@ -113,6 +115,7 @@ function PlayerPage() {
             rows={pitcherRows.filter((p) => p.ip >= 20)}
             columns={PITCHING_COLUMNS.slice(2)}
           />
+          <SimilarPlayers playerId={playerId ?? ""} kind="pitching" />
           {/* ⑤ */}
         </>
       )}
